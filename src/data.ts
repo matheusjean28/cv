@@ -6,8 +6,8 @@ export const profile = {
   handle: "DevMatth",
   role: { pt: "Desenvolvedor Full Stack", en: "Full Stack Developer" },
   headline: {
-    pt: "React + C# .NET no centro, com Node.js, Python, Supabase, Flutter e IA em volta. Eu transformo processos de negócio em sistemas que as pessoas usam todo dia.",
-    en: "React + C# .NET at the core, with Node.js, Python, Supabase, Flutter and AI around it. I turn business processes into systems people use every day.",
+    pt: "Crio sistemas que resolvem problemas reais de negócio: CRMs, sites que trazem clientes, apps e automações com IA. Meu forte é React e C# .NET, e uso o que cada projeto pedir para entregar rápido e bem feito.",
+    en: "I build systems that solve real business problems: CRMs, websites that bring in customers, apps and AI automations. My core is React and C# .NET, and I use whatever each project needs to ship fast and well.",
   },
   location: { pt: "São Paulo, Brasil · remoto ou híbrido", en: "São Paulo, Brazil · remote or hybrid" },
   email: "matheusjean28@gmail.com",
@@ -18,14 +18,14 @@ export const profile = {
 };
 
 export const summary: L = {
-  pt: "Desenvolvedor full stack que entrega sistemas completos, do banco de dados à tela: CRMs internos, sites com SEO, apps mobile, APIs e automações. Meu forte é React (TypeScript) e C# .NET, e uso no dia a dia Node.js (Fastify, Express), Python (FastAPI), Supabase/PostgreSQL, SQLite, Flutter e React Native. Trabalho com IA como ferramenta de produção: orquestro Claude Code, Codex e Gemini para acelerar entregas, gerar testes e automatizar rotinas.",
-  en: "Full stack developer who ships complete systems, from database to UI: internal CRMs, SEO websites, mobile apps, APIs and automations. My core is React (TypeScript) and C# .NET, and I use Node.js (Fastify, Express), Python (FastAPI), Supabase/PostgreSQL, SQLite, Flutter and React Native daily. I use AI as a production tool, orchestrating Claude Code, Codex and Gemini to speed up delivery, write tests and automate routines.",
+  pt: "Sou desenvolvedor full stack e gosto de trabalhar perto de quem usa o sistema. Na Lunare, transformei planilhas e processos manuais em ferramentas que a equipe usa todo dia: CRM de consórcios, CRM de leads com login em dois fatores, controle financeiro e um site que capta clientes pelo Google. Meu forte é React com TypeScript e C# .NET, e já entreguei projetos com Node.js, Python, Supabase, Flutter e React Native. Uso IA no meu fluxo de trabalho (Claude Code, Codex e Gemini) para entregar mais rápido, com testes e documentação.",
+  en: "I'm a full stack developer who likes working close to the people who use the system. At Lunare, I turned spreadsheets and manual processes into tools the team uses every day: a consortium CRM, a lead CRM with two-factor login, finance control and a website that brings in customers from Google. My core is React with TypeScript and C# .NET, and I have shipped projects with Node.js, Python, Supabase, Flutter and React Native. I use AI in my workflow (Claude Code, Codex and Gemini) to ship faster, with tests and documentation.",
 };
 
 export const highlights: { n: string; label: L }[] = [
   { n: "48+", label: { pt: "repositórios no GitHub", en: "GitHub repositories" } },
   { n: "15+", label: { pt: "linguagens usadas", en: "languages used" } },
-  { n: "7", label: { pt: "sites e apps no ar", en: "live sites and apps" } },
+  { n: "5", label: { pt: "sites e apps no ar", en: "live sites and apps" } },
   { n: "3", label: { pt: "sistemas internos da empresa", en: "internal company systems" } },
 ];
 
@@ -158,6 +158,7 @@ export type Project = {
   repo?: string;
   internal?: boolean; // ferramenta interna da empresa
   priv?: boolean; // projeto pessoal com código privado
+  wip?: boolean; // POC / inacabado
   year: string;
 };
 
@@ -217,19 +218,19 @@ export const projects: Project[] = [
   {
     slug: "ponte", name: "Ponte", kind: "mobile", year: "2026", priv: true,
     desc: {
-      pt: "App Android que controla tarefas do PC: avisos push de renders, fila de comandos, copia e cola para o Obsidian, resumos do dia, voz para texto e atualização automática (OTA). O agente do PC roda em Python.",
-      en: "Android app that controls PC tasks: push alerts for renders, command queue, copy/paste to Obsidian, daily summaries, speech-to-text and over-the-air updates. The PC agent runs in Python.",
+      pt: "App Android que controla o PC à distância. O Firebase Cloud Messaging manda notificações push em tempo real (render pronto, resumo do dia, tarefa concluída) e o Supabase guarda a fila de comandos, tarefas e resumos sincronizados com o Obsidian. Tem voz para texto, compartilhar do celular direto para o PC e atualização automática do app (OTA). Do lado do PC, um agente em Python executa os comandos e envia logs e prints.",
+      en: "Android app that controls the PC remotely. Firebase Cloud Messaging sends real-time push notifications (render done, daily summary, task finished) and Supabase stores the command queue, tasks and summaries synced with Obsidian. It has speech-to-text, share-from-phone-to-PC and over-the-air app updates. On the PC side, a Python agent runs the commands and sends logs and screenshots.",
     },
-    stack: ["Flutter", "Dart", "Kotlin", "Supabase", "Firebase FCM", "Python", "CustomTkinter"],
+    stack: ["Firebase Cloud Messaging", "Firebase Core", "Flutter", "Dart", "Kotlin", "Supabase", "Supabase Realtime", "speech_to_text", "OTA update", "Python", "CustomTkinter", "psutil"],
   },
   {
     slug: "studyplay", name: "StudyPlay", kind: "web", year: "2026",
     desc: {
-      pt: "Plataforma de estudo gamificada: metas, conquistas e progresso, com modo visitante e API própria para uploads.",
-      en: "Gamified study platform: goals, achievements and progress, with guest mode and its own upload API.",
+      pt: "Plataforma de preparação para vestibulares que funciona como um professor particular: conhece os objetivos do aluno, organiza o plano de estudos, acompanha a evolução e gera conteúdo com IA (Gemini, OpenAI ou Anthropic). Ainda não publicada.",
+      en: "College entrance exam prep platform that works like a private tutor: it learns the student's goals, organizes the study plan, tracks progress and generates content with AI (Gemini, OpenAI or Anthropic). Not published yet.",
     },
-    stack: ["React", "TypeScript", "Tailwind", "Recharts", "Express", "Multer"],
-    img: "studyplay", live: "https://studyplay.netlify.app",
+    stack: ["React", "TypeScript", "Vite", "Tailwind", "Recharts", "Node.js", "Express", "SQLite", "LLM agnóstico"],
+    img: "studyplay",
   },
   {
     slug: "bianca", name: "Bianca Rodrigues · Link na bio", kind: "web", year: "2026",
@@ -249,32 +250,7 @@ export const projects: Project[] = [
     stack: ["Node.js", "Claude Code", "OpenAI Codex", "Gemini", "Hooks", "Obsidian", "Bash"],
   },
   {
-    slug: "viral", name: "Gerador de vídeos virais", kind: "ai", year: "2026", priv: true,
-    desc: {
-      pt: "Pipeline noturno que pesquisa tendências, escreve roteiros PT/EN, narra com TTS, anima personagens 3D em Three.js, renderiza com Chrome + FFmpeg e entrega no Google Drive com aviso no celular.",
-      en: "Nightly pipeline that researches trends, writes PT/EN scripts, narrates with TTS, animates 3D characters in Three.js, renders with Chrome + FFmpeg and delivers to Google Drive with a phone alert.",
-    },
-    stack: ["Node.js", "Python", "Three.js", "FFmpeg", "edge-tts", "ElevenLabs", "Gemini", "Google Drive API"],
-  },
-  {
-    slug: "leads", name: "Captação de leads com vídeo", kind: "web", year: "2026",
-    desc: {
-      pt: "Página de captura com isca em vídeo que grava os leads no Supabase, pensada para tráfego pago e remarketing.",
-      en: "Capture page with a video lead magnet that stores leads in Supabase, built for paid traffic and remarketing.",
-    },
-    stack: ["React", "Vite", "Supabase", "Netlify"],
-  },
-  {
-    slug: "macregister", name: "MAC Register", kind: "api", year: "2023–2025",
-    desc: {
-      pt: "API e interface para cadastro e histórico de dispositivos de rede (MAC, modelo, fabricante), com importação de CSV em segundo plano (Hangfire) e fila RabbitMQ.",
-      en: "API and UI for registering network devices and their history (MAC, model, vendor), with background CSV import (Hangfire) and a RabbitMQ queue.",
-    },
-    stack: ["ASP.NET Core", "C#", "Entity Framework", "SQLite", "Hangfire", "RabbitMQ", "React"],
-    img: "macregister", live: "https://macregister.netlify.app", repo: "https://github.com/matheusjean28/mac_register",
-  },
-  {
-    slug: "chat", name: "Realtime Chat (SignalR)", kind: "api", year: "2023–2025",
+    slug: "chat", name: "Realtime Chat (SignalR)", kind: "api", year: "2023–2025", wip: true,
     desc: {
       pt: "Chat em tempo real com salas, moderadores e chats privados: API ASP.NET Core 7 com SignalR, EF Core, JWT e BCrypt, e front em React.",
       en: "Real-time chat with rooms, moderators and private chats: ASP.NET Core 7 API with SignalR, EF Core, JWT and BCrypt, and a React front-end.",
@@ -314,6 +290,8 @@ export const ui = {
     pt: "Ferramenta interna (CRM/sistema de uso da empresa): código privado e dados de clientes protegidos.",
     en: "Internal tool (company CRM/system): private code and protected client data.",
   },
+  wipTag: { pt: "POC · inacabado", en: "POC · unfinished" },
+  swipe: { pt: "Arraste para o lado", en: "Swipe sideways" },
   privTag: { pt: "Código privado", en: "Private code" },
   internalTag: { pt: "Uso interno", en: "Internal" },
   live: { pt: "Ver site", en: "Live site" },
@@ -334,4 +312,38 @@ export const ui = {
   cvProjects: { pt: "Projetos selecionados", en: "Selected projects" },
   languagesTitle: { pt: "Idiomas", en: "Languages" },
   languages: { pt: "Português (nativo) · Inglês (leitura técnica) · Espanhol (básico)", en: "Portuguese (native) · English (technical reading) · Spanish (basic)" },
+};
+
+// Repositórios que não aparecem na lista (pouca relevância, internos ou duplicados)
+export const hiddenRepos = [
+  "brain-dump-template", "nutrition-tracking-api", "ultralow-video-generator-ia", "mac_register", "webmacregister",
+  "bianca-link-bio", "capitura-leads-video-supabase", "cv", "portifolio", "Todo-Js", "composicao", "sqlite_concept_api",
+  "dio-lab-open-source", "cisco-project", "menu", "Dashboard", "btcc", "expo-study", "watterfall_random_game",
+  "tools-and-configurations", "workbook", "training-progress-front", "workoutplan", "nutri-macro", "future-saas",
+  "python-sheets-graph", "geo-tracking",
+];
+
+// Nome e descrição de cada repositório na lista
+export const repoInfo: Record<string, { title?: string; desc: L; wip?: boolean }> = {
+  "leadmaster": { title: "LEADMASTER", desc: { pt: "CRM de leads com Supabase, RLS e 2FA (uso interno).", en: "Lead CRM with Supabase, RLS and 2FA (internal)." } },
+  "Lunare-dashboard": { title: "CRM Consórcios", desc: { pt: "CRM interno de consórcios: React + Express + Prisma.", en: "Internal consortium CRM: React + Express + Prisma." } },
+  "dashboard-financeiro-controle": { title: "Sistema Financeiro", desc: { pt: "Fastify, Drizzle, libSQL, WebSocket e React (uso interno).", en: "Fastify, Drizzle, libSQL, WebSocket and React (internal)." } },
+  "android-control-task": { title: "Ponte", desc: { pt: "App Flutter + Firebase que controla o PC pelo celular.", en: "Flutter + Firebase app that controls the PC from the phone." } },
+  "workout-calo": { title: "LiftLog", desc: { pt: "Treino e dieta com Expo, Supabase e IA.", en: "Workout and diet with Expo, Supabase and AI." } },
+  "abismo": { title: "Abismo", desc: { pt: "Metroidvania em LÖVE portado para Godot 4 em 3D.", en: "LÖVE metroidvania ported to Godot 4 in 3D." } },
+  "patrocinadores-prosadeouro": { title: "Prosa de Ouro", desc: { pt: "Landing de patrocínio do podcast (React + TS).", en: "Podcast sponsorship landing page (React + TS)." } },
+  "studyplay": { title: "StudyPlay", desc: { pt: "Preparação para vestibular com tutor de IA.", en: "Entrance exam prep with an AI tutor." } },
+  "singalrchathub": { title: "Realtime Chat API", desc: { pt: "Chat com salas em ASP.NET Core 7 + SignalR + JWT.", en: "Chat with rooms in ASP.NET Core 7 + SignalR + JWT." }, wip: true },
+  "signalr_chat": { title: "Realtime Chat Web", desc: { pt: "Front React do chat em tempo real com SignalR.", en: "React front-end for the SignalR real-time chat." }, wip: true },
+  "QueueHangFire": { title: "Queue Hangfire", desc: { pt: "CSV em segundo plano com Hangfire e ASP.NET Core.", en: "Background CSV processing with Hangfire and ASP.NET Core." } },
+  "DOOM-BROWSER-MOBILE-CONTROLLER-WS": { title: "DOOM no navegador", desc: { pt: "Raycaster controlado pelo celular via QR Code e WebSocket.", en: "Raycaster controlled by phone via QR code and WebSocket." } },
+  "fast-draw-AI": { title: "Fast Draw AI", desc: { pt: "Gera código React e converte para a stack do usuário com LLM.", en: "Generates React code and converts it to the user's stack with an LLM." } },
+  "fast-draw-ui": { title: "Fast Draw UI", desc: { pt: "Desenhe caixas e exporte a interface para Expo.", en: "Draw boxes and export the UI to Expo." } },
+  "soilanalyse": { title: "Soil Analyse", desc: { pt: "Análise de solo na web (React + TS).", en: "Soil analysis web app (React + TS)." } },
+  "soilmobileapp": { title: "Soil Mobile", desc: { pt: "Versão mobile da análise de solo (Expo).", en: "Mobile soil analysis app (Expo)." } },
+  "finance": { title: "Finance App", desc: { pt: "App de finanças pessoais em Expo/React Native.", en: "Personal finance app in Expo/React Native." } },
+  "fam-delivery-system": { title: "Fam Delivery", desc: { pt: "Modelagem de sistema de delivery em C# com UML.", en: "Delivery system design in C# with UML." } },
+  "CLI_zero_http": { title: "Zero HTTP CLI", desc: { pt: "Servidor HTTP em C++ para Linux, via linha de comando.", en: "C++ HTTP server for Linux, run from the CLI." } },
+  "Sanitizer_ObjectMap_Regex": { title: "Object Sanitizer", desc: { pt: "Filtro de objetos com regex em C#.", en: "Regex-based object filter in C#." } },
+  "santander-dev-week-2023-api": { title: "Santander Dev Week", desc: { pt: "API REST em Java 17 com Spring Boot 3.", en: "REST API in Java 17 with Spring Boot 3." } },
 };

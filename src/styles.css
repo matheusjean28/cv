@@ -29,3 +29,6 @@ body { -webkit-font-smoothing: antialiased; }
   a { color: inherit !important; text-decoration: none !important; }
   .avoid-break { break-inside: avoid; }
 }
+
+.rail { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rail::-webkit-scrollbar { display: none; }

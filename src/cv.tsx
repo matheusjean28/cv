@@ -5,7 +5,7 @@ import { profile, summary, skills, experience, projects, ui } from "./data";
 import { useLang, LangToggle, useCopy, Icon } from "./shared";
 
 // Projetos que entram no currículo (ordem importa)
-const CV_PROJECTS = ["lunare", "leadmaster", "crm", "financeiro", "liftlog", "prosa", "ponte", "orquestra", "macregister", "chat"];
+const CV_PROJECTS = ["lunare", "leadmaster", "crm", "financeiro", "liftlog", "prosa", "ponte", "studyplay", "orquestra", "abismo"];
 
 function H({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-3 border-b border-slate-200 pb-1.5 font-display text-[13px] font-bold uppercase tracking-[.14em] text-teal-700">{children}</h2>;
