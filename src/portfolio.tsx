@@ -1,9 +1,10 @@
 import { StrictMode, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
-import { profile, summary, highlights, skills, experience, projects, ui, hiddenRepos, repoInfo, type Project } from "./data";
+import { profile, summary, highlights, experience, projects, ui, hiddenRepos, repoInfo, type Project } from "./data";
 import allRepos from "./repos.json";
 import { useLang, LangToggle, useCopy, Icon, type Lang } from "./shared";
+import SkillGraph from "./skillgraph";
 
 type Repo = { name: string; desc: string; lang: string; priv: boolean; archived: boolean; created: string; pushed: string; url: string; home: string };
 type T = (x: { pt: string; en: string }) => string;
@@ -248,18 +249,7 @@ function App() {
         </Section>
 
         <Section id="ferramentas" n="02" title={t(ui.skillsTitle)} sub={t(ui.skillsSub)}>
-          <Rail grid="sm:grid-cols-2 lg:grid-cols-3" item="w-[80%]" hint={t(ui.swipe)}>
-            {skills.map((g) => (
-              <div key={g.group.pt} className="h-full rounded-3xl border border-white/10 bg-white/[.03] p-5">
-                <h3 className="mb-3 text-xs font-semibold uppercase tracking-[.15em] text-slate-400">{t(g.group)}</h3>
-                <ul className="flex flex-wrap gap-1.5">
-                  {g.items.map((s) => (
-                    <li key={s.n} className={`rounded-md px-2.5 py-1 text-xs font-medium ${s.strong ? "bg-teal-300 text-slate-950" : "bg-white/5 text-slate-300"}`}>{s.n}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </Rail>
+          <SkillGraph lang={lang} />
         </Section>
 
         <Section id="experiencia" n="03" title={t(ui.expTitle)}>
